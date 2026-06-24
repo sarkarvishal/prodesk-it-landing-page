@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prodesk IT — We Build Digital Experiences</title>
+
+  <!-- Tailwind CDN (Phase 3) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+  <script>
+    // Configure Tailwind (Phase 3)
+    tailwind.config = {
+      darkMode: ['attribute', '[data-theme="dark"]'],
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            navy: { 950: '#020817', 900: '#0A0F1E', 800: '#111827' },
+            indigo: { 500: '#4F46E5', 400: '#6366F1' },
+            teal:   { 400: '#2DD4BF', 300: '#06B6D4' },
+          },
+        },
+      },
+    }
+  </script>
+
+  <style>
+    /* ─────────────────────────────────────────────
+       PHASE 1 — RAW CSS (Flexbox / Grid foundations)
+       ───────────────────────────────────────────── */
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      /* Light theme tokens */
+      --bg-primary:   #F8FAFC;
+      --bg-secondary: #EFF6FF;
+      --bg-card:      #FFFFFF;
+      --text-primary: #0A0F1E;
+      --text-muted:   #64748B;
+      --border:       rgba(0,0,0,.08);
+      --glass-bg:     rgba(248,250,252,.72);
+      --glass-border: rgba(255,255,255,.6);
+      --accent:       #4F46E5;
+      --accent-light: #6366F1;
+      --teal:         #06B6D4;
+      --shadow-card:  0 4px 24px rgba(0,0,0,.08);
+      --shadow-hover: 0 16px 48px rgba(79,70,229,.18);
+    }
+
+    [data-theme="dark"] {
+      --bg-primary:   #020817;
+      --bg-secondary: #0A0F1E;
+      --bg-card:      #111827;
+      --text-primary: #F8FAFC;
+      --text-muted:   #94A3B8;
+      --border:       rgba(255,255,255,.07);
+      --glass-bg:     rgba(10,15,30,.65);
+      --glass-border: rgba(255,255,255,.12);
+      --accent:       #6366F1;
+      --accent-light: #818CF8;
+      --teal:         #2DD4BF;
+      --shadow-card:  0 4px 24px rgba(0,0,0,.4);
+      --shadow-hover: 0 20px 60px rgba(99,102,241,.25);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background .35s ease, color .35s ease;
+      overflow-x: hidden;
+    }
+
+    /* ── NAVBAR ─────────────────────────────────── */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      height: 68px;
+      /* Phase 2 + 3: Glassmorphism */
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      border-bottom: 1px solid var(--glass-border);
+      transition: background .35s ease, border-color .35s ease;
+    }
+
+    .navbar__logo {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.35rem;
+      color: var(--text-primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: .45rem;
+    }
+    .navbar__logo span { color: var(--accent); }
+
+    .navbar__logo-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--teal);
+      display: inline-block;
+      animation: pulse-dot 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: .7; }
+    }
+
+    /* Phase 1 Flexbox nav links */
+    .navbar__links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .navbar__links a {
+      font-size: .9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color .2s ease;
+      position: relative;
+    }
+    .navbar__links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 2px;
+      background: var(--accent);
+      transition: width .25s ease;
+      border-radius: 2px;
+    }
+    .navbar__links a:hover { color: var(--text-primary); }
+    .navbar__links a:hover::after { width: 100%; }
+
+    .navbar__right {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
+
+    /* Phase 2: Theme toggle */
+    .theme-toggle {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      transition: background .2s ease, color .2s ease, transform .2s ease;
+    }
+    .theme-toggle:hover {
+      color: var(--accent);
+      transform: rotate(20deg);
+    }
+
+    /* Hamburger (mobile) */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 6px;
+    }
+    .hamburger span {
+      display: block;
+      width: 22px; height: 2px;
+      background: var(--text-primary);
+      border-radius: 2px;
+      transition: transform .3s ease, opacity .3s ease;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 68px; left: 0; right: 0;
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--glass-border);
+      padding: 1.5rem 5%;
+      flex-direction: column;
+      gap: 1.2rem;
+      z-index: 99;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: .5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .mobile-menu a:hover { color: var(--accent); }
+
+    /* ── HERO ───────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      padding: 120px 5% 80px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Animated gradient mesh background */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 15% 40%, rgba(79,70,229,.22) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 40% at 85% 60%, rgba(6,182,212,.15) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 60% at 55% 20%, rgba(99,102,241,.1) 0%, transparent 70%);
+      animation: mesh-shift 12s ease-in-out infinite alternate;
+    }
+
+    @keyframes mesh-shift {
+      0%   { transform: scale(1) translateX(0); }
+      100% { transform: scale(1.08) translateX(20px); }
+    }
+
+    /* Grid line decoration */
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse at center, black 0%, transparent 75%);
+    }
+
+    .hero__content {
+      position: relative;
+      z-index: 2;
+      max-width: 680px;
+    }
+
+    .hero__eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      font-size: .8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: var(--teal);
+      background: rgba(6,182,212,.1);
+      border: 1px solid rgba(6,182,212,.25);
+      border-radius: 100px;
+      padding: .35rem 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero__headline {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -.025em;
+      margin-bottom: 1.5rem;
+      color: var(--text-primary);
+    }
+
+    .hero__headline .accent-word {
+      background: linear-gradient(135deg, var(--accent), var(--teal));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero__sub {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      max-width: 520px;
+      margin-bottom: 2.5rem;
+    }
+
+    /* Phase 1 Flexbox CTA row */
+    .hero__ctas {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    /* Phase 2 Micro-interactions: CTA buttons */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .85rem 2rem;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      font-size: .95rem;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition:
+        background .2s ease,
+        transform .2s ease,
+        box-shadow .2s ease;
+      box-shadow: 0 4px 20px rgba(79,70,229,.35);
+    }
+    .btn-primary:hover {
+      background: var(--accent-light);
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 8px 30px rgba(99,102,241,.45);
+    }
+    .btn-primary:active { transform: translateY(0) scale(.98); }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .85rem 2rem;
+      background: transparent;
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: .95rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color .2s ease, color .2s ease, transform .2s ease;
+    }
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .hero__stats {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 3.5rem;
+      flex-wrap: wrap;
+    }
+
+    .hero__stat-num {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+    .hero__stat-label {
+      font-size: .8rem;
+      color: var(--text-muted);
+      margin-top: .1rem;
+    }
+
+    /* ── SERVICES ───────────────────────────────── */
+    .services {
+      padding: 100px 5%;
+      background: var(--bg-secondary);
+      position: relative;
+    }
+
+    .section-label {
+      font-size: .78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      color: var(--accent);
+      margin-bottom: .75rem;
+    }
+
+    .section-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 800;
+      letter-spacing: -.02em;
+      line-height: 1.2;
+      color: var(--text-primary);
+      margin-bottom: 1rem;
+    }
+
+    .section-sub {
+      font-size: 1rem;
+      color: var(--text-muted);
+      max-width: 480px;
+      line-height: 1.7;
+      margin-bottom: 3.5rem;
+    }
+
+    /* Phase 1 CSS Grid — service cards */
+    .services__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    /* Phase 2 z-axis lifting hover */
+    .service-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      transition:
+        transform .3s cubic-bezier(.34,1.56,.64,1),
+        box-shadow .3s ease,
+        border-color .3s ease;
+      cursor: default;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px) scale(1.015);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--accent);
+    }
+
+    .service-card__icon {
+      width: 52px; height: 52px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+
+    .service-card__title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .service-card__desc {
+      font-size: .9rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .service-card__link {
+      display: inline-flex;
+      align-items: center;
+      gap: .3rem;
+      font-size: .85rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      margin-top: auto;
+      transition: gap .2s ease;
+    }
+    .service-card__link:hover { gap: .6rem; }
+
+    /* ── PROCESS ─────────────────────────────────── */
+    .process {
+      padding: 100px 5%;
+      background: var(--bg-primary);
+    }
+
+    .process__steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+      position: relative;
+    }
+
+    /* Connector line (desktop only) */
+    .process__steps::before {
+      content: '';
+      position: absolute;
+      top: 28px; left: 10%; right: 10%;
+      height: 1px;
+      background: linear-gradient(90deg, var(--accent), var(--teal));
+      opacity: .25;
+    }
+
+    .process-step {
+      display: flex;
+      flex-direction: column;
+      gap: .75rem;
+      align-items: flex-start;
+      position: relative;
+      z-index: 1;
+    }
+
+    .process-step__num {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--teal));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: .85rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .process-step__title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text-primary);
+    }
+
+    .process-step__desc {
+      font-size: .875rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ── CTA BANNER ─────────────────────────────── */
+    .cta-banner {
+      margin: 0 5% 80px;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--teal) 100%);
+      border-radius: 24px;
+      padding: 4rem 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-banner::before {
+      content: '';
+      position: absolute;
+      top: -40%; right: -5%;
+      width: 350px; height: 350px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.08);
+    }
+
+    .cta-banner__title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.2;
+    }
+
+    .cta-banner__sub {
+      font-size: .95rem;
+      color: rgba(255,255,255,.75);
+      margin-top: .5rem;
+    }
+
+    .btn-white {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .85rem 2rem;
+      background: #fff;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: .95rem;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform .2s ease, box-shadow .2s ease;
+      box-shadow: 0 4px 20px rgba(0,0,0,.15);
+    }
+    .btn-white:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 8px 30px rgba(0,0,0,.25);
+    }
+
+    /* ── FOOTER ─────────────────────────────────── */
+    footer {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border);
+      padding: 48px 5% 32px;
+    }
+
+    .footer__top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+
+    .footer__brand p {
+      font-size: .875rem;
+      color: var(--text-muted);
+      max-width: 280px;
+      margin-top: .75rem;
+      line-height: 1.6;
+    }
+
+    .footer__links h4 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: .8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .footer__links ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: .6rem;
+    }
+
+    .footer__links a {
+      font-size: .875rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+    .footer__links a:hover { color: var(--accent); }
+
+    /* Phase 1: Social icons flex row */
+    .footer__bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer__copy {
+      font-size: .8rem;
+      color: var(--text-muted);
+    }
+
+    .footer__socials {
+      display: flex;
+      gap: .75rem;
+    }
+
+    .social-icon {
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color .2s ease, border-color .2s ease, transform .2s ease, background .2s ease;
+    }
+    .social-icon:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+      background: rgba(79,70,229,.1);
+      transform: translateY(-2px);
+    }
+
+    /* ── RESPONSIVE ─────────────────────────────── */
+    @media (max-width: 768px) {
+      .navbar__links, .navbar__right .btn-primary { display: none; }
+      .hamburger { display: flex; }
+
+      .hero { padding: 110px 5% 60px; text-align: center; }
+      .hero__content { max-width: 100%; }
+      .hero__sub { max-width: 100%; }
+      .hero__ctas { justify-content: center; }
+      .hero__stats { justify-content: center; }
+
+      .process__steps::before { display: none; }
+
+      .cta-banner { text-align: center; justify-content: center; }
+
+      .footer__top { flex-direction: column; }
+      .footer__bottom { flex-direction: column; align-items: center; text-align: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ════════════════════════════════
+       NAVBAR
+  ═════════════════════════════════════ -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <a href="#" class="navbar__logo" aria-label="Prodesk IT Home">
+      <span class="navbar__logo-dot" aria-hidden="true"></span>
+      Prodesk<span>IT</span>
+    </a>
+
+    <ul class="navbar__links" role="list">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#process">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <div class="navbar__right">
+      <!-- Phase 2: Dark/Light toggle -->
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode" title="Toggle theme">
+        <i data-lucide="sun" width="18" height="18"></i>
+      </button>
+      <a href="#contact" class="btn-primary" style="padding:.6rem 1.4rem; font-size:.85rem;">
+        Get Started
+      </a>
+    </div>
+
+    <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile menu -->
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
+    <a href="#home"     onclick="closeMobileMenu()">Home</a>
+    <a href="#services" onclick="closeMobileMenu()">Services</a>
+    <a href="#process"  onclick="closeMobileMenu()">About</a>
+    <a href="#contact"  onclick="closeMobileMenu()">Contact</a>
+  </nav>
+
+  <!-- ════════════════════════════════
+       HERO
+  ═════════════════════════════════════ -->
+  <section class="hero" id="home" aria-label="Hero section">
+    <div class="hero__content">
+      <div class="hero__eyebrow">
+        <i data-lucide="zap" width="13" height="13" aria-hidden="true"></i>
+        Digital Marketing Wing
+      </div>
+
+      <h1 class="hero__headline">
+        We Build<br/>
+        <span class="accent-word">Digital Experiences</span><br/>
+        That Convert.
+      </h1>
+
+      <p class="hero__sub">
+        Prodesk IT fuses data-driven strategy with precision engineering — turning your digital presence into a measurable growth engine.
+      </p>
+
+      <div class="hero__ctas">
+        <a href="#contact" class="btn-primary">
+          Get Started
+          <i data-lucide="arrow-right" width="16" height="16" aria-hidden="true"></i>
+        </a>
+        <a href="#services" class="btn-secondary">
+          Explore Services
+        </a>
+      </div>
+
+      <div class="hero__stats" role="list" aria-label="Key metrics">
+        <div role="listitem">
+          <div class="hero__stat-num">150+</div>
+          <div class="hero__stat-label">Projects Shipped</div>
+        </div>
+        <div style="width:1px; background:var(--border); align-self:stretch;" aria-hidden="true"></div>
+        <div role="listitem">
+          <div class="hero__stat-num">98%</div>
+          <div class="hero__stat-label">Client Retention</div>
+        </div>
+        <div style="width:1px; background:var(--border); align-self:stretch;" aria-hidden="true"></div>
+        <div role="listitem">
+          <div class="hero__stat-num">4×</div>
+          <div class="hero__stat-label">Avg. ROI Delivered</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════
+       SERVICES
+  ═════════════════════════════════════ -->
+  <section class="services" id="services" aria-labelledby="services-title">
+    <div class="section-label">What We Do</div>
+    <h2 class="section-title" id="services-title">End-to-end digital capability</h2>
+    <p class="section-sub">From search visibility to scalable web architecture — every service is built around measurable outcomes.</p>
+
+    <div class="services__grid" role="list">
+
+      <!-- Card 1: SEO -->
+      <article class="service-card" role="listitem">
+        <div class="service-card__icon" style="background: rgba(79,70,229,.15);" aria-hidden="true">
+          <i data-lucide="trending-up" width="26" height="26" style="color:var(--accent)"></i>
+        </div>
+        <h3 class="service-card__title">Search Engine Optimisation</h3>
+        <p class="service-card__desc">Technical SEO audits, keyword clustering, and content velocity programs that drive compounding organic growth month over month.</p>
+        <a href="#contact" class="service-card__link">
+          Learn more <i data-lucide="arrow-right" width="14" height="14" aria-hidden="true"></i>
+        </a>
+      </article>
+
+      <!-- Card 2: Web Dev -->
+      <article class="service-card" role="listitem">
+        <div class="service-card__icon" style="background: rgba(6,182,212,.12);" aria-hidden="true">
+          <i data-lucide="code-2" width="26" height="26" style="color:var(--teal)"></i>
+        </div>
+        <h3 class="service-card__title">Web Development</h3>
+        <p class="service-card__desc">High-performance React and Node.js applications — engineered for sub-2s load times, accessibility, and conversion from day one.</p>
+        <a href="#contact" class="service-card__link">
+          Learn more <i data-lucide="arrow-right" width="14" height="14" aria-hidden="true"></i>
+        </a>
+      </article>
+
+      <!-- Card 3: Marketing -->
+      <article class="service-card" role="listitem">
+        <div class="service-card__icon" style="background: rgba(167,139,250,.12);" aria-hidden="true">
+          <i data-lucide="megaphone" width="26" height="26" style="color:#A78BFA"></i>
+        </div>
+        <h3 class="service-card__title">Performance Marketing</h3>
+        <p class="service-card__desc">Multi-channel paid campaigns with rigorous A/B testing pipelines — from ad creative to landing page — optimised for cost-per-acquisition.</p>
+        <a href="#contact" class="service-card__link">
+          Learn more <i data-lucide="arrow-right" width="14" height="14" aria-hidden="true"></i>
+        </a>
+      </article>
+
+      <!-- Card 4 -->
+      <article class="service-card" role="listitem">
+        <div class="service-card__icon" style="background: rgba(251,146,60,.12);" aria-hidden="true">
+          <i data-lucide="bar-chart-3" width="26" height="26" style="color:#FB923C"></i>
+        </div>
+        <h3 class="service-card__title">Analytics & Insights</h3>
+        <p class="service-card__desc">GA4, Looker Studio, and custom dashboard setups that turn raw event data into decision-ready intelligence for your growth team.</p>
+        <a href="#contact" class="service-card__link">
+          Learn more <i data-lucide="arrow-right" width="14" height="14" aria-hidden="true"></i>
+        </a>
+      </article>
+
+      <!-- Card 5 -->
+      <article class="service-card" role="listitem">
+        <div class="service-card__icon" style="background: rgba(34,197,94,.12);" aria-hidden="true">
+          <i data-lucide="share-2" width="26" height="26" style="color:#22C55E"></i>
+        </div>
+        <h3 class="service-card__title">Social Media Strategy</h3>
+        <p class="service-card__desc">Content calendars, community management, and influencer programs built around platform algorithms — not vanity metrics.</p>
+        <a href="#contact" class="service-card__link">
+          Learn more <i data-lucide="arrow-right" width="14" height="14" aria-hidden="true"></i>
+        </a>
+      </article>
+
+      <!-- Card 6 -->
+      <article class="service-card" role="listitem">
+        <div class="service-card__icon" style="background: rgba(236,72,153,.12);" aria-hidden="true">
+          <i data-lucide="mail" width="26" height="26" style="color:#EC4899"></i>
+        </div>
+        <h3 class="service-card__title">Email & CRM Automation</h3>
+        <p class="service-card__desc">Lifecycle email sequences, segmentation logic, and CRM integrations that turn one-time buyers into loyal brand advocates.</p>
+        <a href="#contact" class="service-card__link">
+          Learn more <i data-lucide="arrow-right" width="14" height="14" aria-hidden="true"></i>
+        </a>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════
+       PROCESS (About)
+  ═════════════════════════════════════ -->
+  <section class="process" id="process" aria-labelledby="process-title">
+    <div class="section-label">Our Approach</div>
+    <h2 class="section-title" id="process-title">How we work</h2>
+    <p class="section-sub">A repeatable four-step framework that keeps every engagement on time, on budget, and on strategy.</p>
+
+    <div class="process__steps">
+      <div class="process-step">
+        <div class="process-step__num" aria-label="Step 1">01</div>
+        <div class="process-step__title">Discovery</div>
+        <p class="process-step__desc">We audit your existing digital footprint, benchmark competitors, and define success metrics with your team.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-step__num" aria-label="Step 2">02</div>
+        <div class="process-step__title">Strategy</div>
+        <p class="process-step__desc">A tailored growth roadmap with channel priorities, budget allocation, and 90-day milestones.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-step__num" aria-label="Step 3">03</div>
+        <div class="process-step__title">Execution</div>
+        <p class="process-step__desc">Agile sprints with weekly reporting — shipping fast, learning faster, and iterating continuously.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-step__num" aria-label="Step 4">04</div>
+        <div class="process-step__title">Optimise</div>
+        <p class="process-step__desc">Ongoing performance reviews ensure every channel compounds on the last — not resets from zero.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════
+       CTA BANNER
+  ═════════════════════════════════════ -->
+  <div class="cta-banner" id="contact" role="region" aria-label="Call to action">
+    <div>
+      <div class="cta-banner__title">Ready to grow your digital presence?</div>
+      <div class="cta-banner__sub">Join 150+ businesses already scaling with Prodesk IT.</div>
+    </div>
+    <a href="mailto:hello@prodeskitmarketing.com" class="btn-white">
+      Book a Free Audit
+      <i data-lucide="arrow-right" width="16" height="16" aria-hidden="true"></i>
+    </a>
+  </div>
+
+  <!-- ════════════════════════════════
+       FOOTER
+  ═════════════════════════════════════ -->
+  <footer role="contentinfo">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a href="#" class="navbar__logo" style="text-decoration:none;" aria-label="Prodesk IT Home">
+          <span class="navbar__logo-dot" aria-hidden="true"></span>
+          Prodesk<span style="color:var(--accent)">IT</span>
+        </a>
+        <p>Digital marketing & engineering — built for growth, measured by results.</p>
+      </div>
+
+      <nav class="footer__links" aria-label="Footer navigation — Company">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#process">About</a></li>
+          <li><a href="#contact">Careers</a></li>
+          <li><a href="#contact">Press</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer__links" aria-label="Footer navigation — Services">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">SEO</a></li>
+          <li><a href="#services">Web Development</a></li>
+          <li><a href="#services">Performance Marketing</a></li>
+          <li><a href="#services">Analytics</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer__links" aria-label="Footer navigation — Legal">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Cookie Settings</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer__bottom">
+      <p class="footer__copy">© 2026 Prodesk IT Digital Marketing Wing. All rights reserved.</p>
+
+      <!-- Phase 1: Social media icons flex row -->
+      <div class="footer__socials" role="list" aria-label="Social media links">
+        <a href="#" class="social-icon" role="listitem" aria-label="Twitter / X">
+          <i data-lucide="twitter" width="17" height="17" aria-hidden="true"></i>
+        </a>
+        <a href="#" class="social-icon" role="listitem" aria-label="LinkedIn">
+          <i data-lucide="linkedin" width="17" height="17" aria-hidden="true"></i>
+        </a>
+        <a href="#" class="social-icon" role="listitem" aria-label="Instagram">
+          <i data-lucide="instagram" width="17" height="17" aria-hidden="true"></i>
+        </a>
+        <a href="#" class="social-icon" role="listitem" aria-label="GitHub">
+          <i data-lucide="github" width="17" height="17" aria-hidden="true"></i>
+        </a>
+        <a href="#" class="social-icon" role="listitem" aria-label="YouTube">
+          <i data-lucide="youtube" width="17" height="17" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ════════════════════════════════
+       SCRIPTS (Phase 2)
+  ═════════════════════════════════════ -->
+  <script>
+    // Init Lucide icons
+    lucide.createIcons();
+
+    // ── Theme Toggle (Phase 2 vanilla JS) ──────────────────────
+    const html         = document.documentElement;
+    const themeToggle  = document.getElementById('themeToggle');
+
+    function setTheme(dark) {
+      html.setAttribute('data-theme', dark ? 'dark' : 'light');
+      // Swap icon
+      themeToggle.innerHTML = dark
+        ? '<i data-lucide="sun" width="18" height="18"></i>'
+        : '<i data-lucide="moon" width="18" height="18"></i>';
+      lucide.createIcons();
+      localStorage.setItem('prodesk-theme', dark ? 'dark' : 'light');
+    }
+
+    // Restore saved preference
+    const saved = localStorage.getItem('prodesk-theme');
+    setTheme(saved ? saved === 'dark' : true);
+
+    themeToggle.addEventListener('click', () => {
+      setTheme(html.getAttribute('data-theme') !== 'dark');
+    });
+
+    // ── Hamburger / Mobile Menu ────────────────────────────────
+    const hamburger  = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = hamburger.classList.toggle('open');
+      mobileMenu.classList.toggle('open', isOpen);
+      hamburger.setAttribute('aria-expanded', isOpen);
+    });
+
+    function closeMobileMenu() {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+    }
+
+    // Close on outside click
+    document.addEventListener('click', (e) => {
+      if (!hamburger.contains(e.target) && !mobileMenu.contains(e.target)) {
+        closeMobileMenu();
+      }
+    });
+
+    // ── Scroll-aware navbar (Phase 2) ─────────────────────────
+    const navbar = document.querySelector('.navbar');
+    window.addEventListener('scroll', () => {
+      navbar.style.borderBottomColor = window.scrollY > 10
+        ? 'var(--glass-border)'
+        : 'transparent';
+    }, { passive: true });
+  </script>
+</body>
+</html>
