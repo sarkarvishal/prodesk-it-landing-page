@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prodesk IT</title>
+
+  <!-- Google Fonts: we're using two fonts.
+       "Poppins" for headings (rounded, friendly look)
+       "Inter" for body text (easy to read) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* ============================================
+       STEP 1 — RESET & GLOBAL STYLES
+       This removes default browser styles so
+       everything looks the same across browsers.
+    ============================================ */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box; /* makes sizing predictable */
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f0f4ff; /* light blue-white background */
+      color: #1e1e2e;            /* dark text */
+    }
+
+    /* A helper class to limit content width and center it */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;      /* auto left/right = centered */
+      padding: 0 24px;
+    }
+
+    /* ============================================
+       STEP 2 — NAVBAR
+       We use Flexbox here:
+         display: flex         → puts items in a row
+         justify-content: space-between → logo left, links right
+         align-items: center   → vertically center everything
+    ============================================ */
+    .navbar {
+      position: sticky;    /* sticks to top when you scroll */
+      top: 0;
+      z-index: 99;         /* stays above other content */
+      background-color: rgba(240, 244, 255, 0.85);
+      backdrop-filter: blur(10px); /* frosted glass effect! */
+      border-bottom: 2px solid #dde3f5;
+      padding: 16px 24px;
+
+      /* Flexbox: logo on left, links on right */
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Logo text style */
+    .navbar .logo {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #1e1e2e;
+      text-decoration: none;
+    }
+
+    /* The colored part of the logo */
+    .navbar .logo span {
+      color: #6c63ff; /* purple accent */
+    }
+
+    /* Nav links — also a flex row */
+    .nav-links {
+      display: flex;
+      gap: 28px;           /* space between links */
+      list-style: none;    /* removes bullet points */
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #555;
+      transition: color 0.2s; /* smooth color change on hover */
+    }
+
+    .nav-links a:hover {
+      color: #6c63ff;
+    }
+
+    /* The "Get Started" button in the nav */
+    .nav-links .btn-nav {
+      background-color: #6c63ff;
+      color: white !important;
+      padding: 8px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: background-color 0.2s, transform 0.2s;
+    }
+
+    .nav-links .btn-nav:hover {
+      background-color: #574fd6;
+      transform: translateY(-2px); /* subtle lift on hover */
+    }
+
+    /* Dark mode toggle button */
+    .dark-toggle {
+      background: none;
+      border: 2px solid #dde3f5;
+      border-radius: 8px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      transition: border-color 0.2s;
+    }
+
+    .dark-toggle:hover {
+      border-color: #6c63ff;
+    }
+
+    /* Hamburger button (hidden on desktop, shown on mobile) */
+    .hamburger {
+      display: none;
+      font-size: 1.6rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #1e1e2e;
+    }
+
+    /* ============================================
+       STEP 3 — HERO SECTION
+       The big welcome section at the top of the page.
+       We center the text using Flexbox.
+    ============================================ */
+    .hero {
+      text-align: center;
+      padding: 100px 24px 80px;
+
+      /* Flexbox to center content vertically & horizontally */
+      display: flex;
+      flex-direction: column; /* stack items vertically */
+      align-items: center;
+    }
+
+    /* Small label above the headline */
+    .hero .badge {
+      display: inline-block;
+      background-color: #e0dcff;
+      color: #6c63ff;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 100px;
+      margin-bottom: 24px;
+    }
+
+    /* Main big headline */
+    .hero h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.4rem); /* clamp = responsive font size! */
+      font-weight: 800;
+      line-height: 1.15;
+      color: #1e1e2e;
+      max-width: 700px;
+      margin-bottom: 20px;
+    }
+
+    /* The colored word in the headline */
+    .hero h1 .highlight {
+      color: #6c63ff;
+    }
+
+    /* Subtitle / description text */
+    .hero p {
+      font-size: 1.05rem;
+      color: #666;
+      max-width: 520px;
+      line-height: 1.75;
+      margin-bottom: 36px;
+    }
+
+    /* ============================================
+       BUTTONS
+       We'll reuse these styles in multiple places.
+    ============================================ */
+    .btn-primary {
+      display: inline-block;
+      background-color: #6c63ff;
+      color: white;
+      padding: 14px 32px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 16px rgba(108, 99, 255, 0.3);
+    }
+
+    .btn-primary:hover {
+      background-color: #574fd6;
+      transform: translateY(-3px);       /* moves button up */
+      box-shadow: 0 8px 24px rgba(108, 99, 255, 0.4);
+    }
+
+    .btn-outline {
+      display: inline-block;
+      background-color: transparent;
+      color: #6c63ff;
+      padding: 14px 32px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 2px solid #6c63ff;
+      cursor: pointer;
+      transition: background-color 0.2s, color 0.2s, transform 0.2s;
+    }
+
+    .btn-outline:hover {
+      background-color: #6c63ff;
+      color: white;
+      transform: translateY(-3px);
+    }
+
+    /* Row of buttons side by side */
+    .btn-row {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;       /* wraps to next line on small screens */
+      justify-content: center;
+    }
+
+    /* ============================================
+       STEP 4 — SERVICES SECTION
+       We use CSS Grid here:
+         display: grid → activates grid layout
+         grid-template-columns: repeat(3, 1fr)
+           → 3 equal columns (1fr = 1 fraction of space)
+         gap: 24px → space between cards
+    ============================================ */
+    .services {
+      background-color: white;
+      padding: 80px 24px;
+    }
+
+    /* Section heading area */
+    .section-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .section-header h2 {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+      font-weight: 700;
+      color: #1e1e2e;
+      margin-bottom: 12px;
+    }
+
+    .section-header p {
+      color: #888;
+      font-size: 1rem;
+      max-width: 480px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    /* The 3-column grid for cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr); /* 3 equal columns */
+      gap: 24px;
+    }
+
+    /* Individual service card */
+    .card {
+      background-color: #f7f8ff;
+      border: 2px solid #e8eaf6;
+      border-radius: 16px;
+      padding: 32px 24px;
+      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+    }
+
+    /* Hover: card lifts up (z-axis effect) */
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 16px 40px rgba(108, 99, 255, 0.15);
+      border-color: #6c63ff;
+    }
+
+    /* Emoji / icon area at the top of each card */
+    .card .card-icon {
+      font-size: 2.2rem;
+      margin-bottom: 16px;
+    }
+
+    .card h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1e1e2e;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: #777;
+      line-height: 1.65;
+    }
+
+    /* ============================================
+       STEP 5 — WHY CHOOSE US (stats row)
+       3 numbers in a flex row.
+    ============================================ */
+    .stats {
+      background-color: #6c63ff;
+      padding: 60px 24px;
+    }
+
+    /* Flex row with 3 stat boxes */
+    .stats-row {
+      display: flex;
+      justify-content: space-around; /* evenly spaced */
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 32px;
+    }
+
+    .stat-box {
+      text-align: center;
+      color: white;
+    }
+
+    .stat-box .num {
+      font-family: 'Poppins', sans-serif;
+      font-size: 3rem;
+      font-weight: 800;
+    }
+
+    .stat-box .label {
+      font-size: 0.95rem;
+      opacity: 0.85;
+      margin-top: 4px;
+    }
+
+    /* ============================================
+       STEP 6 — FOOTER
+       Logo + copyright on left, social icons on right.
+       Flexbox again!
+    ============================================ */
+    footer {
+      background-color: #1e1e2e;
+      color: #aaa;
+      padding: 40px 24px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-inner .logo {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: white;
+      text-decoration: none;
+    }
+
+    .footer-inner .logo span {
+      color: #6c63ff;
+    }
+
+    .footer-copy {
+      font-size: 0.82rem;
+      margin-top: 6px;
+    }
+
+    /* Social icons row */
+    .social-links {
+      display: flex;
+      gap: 12px;
+    }
+
+    .social-links a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background-color: #2d2d42;
+      color: #aaa;
+      font-size: 1.1rem;
+      text-decoration: none;
+      transition: background-color 0.2s, color 0.2s, transform 0.2s;
+    }
+
+    .social-links a:hover {
+      background-color: #6c63ff;
+      color: white;
+      transform: translateY(-3px);
+    }
+
+    /* ============================================
+       DARK MODE
+       When <body> has class "dark", these styles
+       override the light styles above.
+    ============================================ */
+    body.dark {
+      background-color: #12121f;
+      color: #e0e0f0;
+    }
+
+    body.dark .navbar {
+      background-color: rgba(18, 18, 31, 0.88);
+      border-bottom-color: #2a2a40;
+    }
+
+    body.dark .navbar .logo {
+      color: #e0e0f0;
+    }
+
+    body.dark .nav-links a {
+      color: #aaa;
+    }
+
+    body.dark .dark-toggle {
+      border-color: #2a2a40;
+      color: #e0e0f0;
+    }
+
+    body.dark .hamburger {
+      color: #e0e0f0;
+    }
+
+    body.dark .hero h1 {
+      color: #e0e0f0;
+    }
+
+    body.dark .services {
+      background-color: #1a1a2e;
+    }
+
+    body.dark .section-header h2 {
+      color: #e0e0f0;
+    }
+
+    body.dark .card {
+      background-color: #1e1e32;
+      border-color: #2a2a45;
+    }
+
+    body.dark .card h3 {
+      color: #e0e0f0;
+    }
+
+    /* ============================================
+       RESPONSIVE DESIGN (Mobile)
+       When screen is 768px wide or less,
+       we switch from desktop to mobile layout.
+    ============================================ */
+    @media (max-width: 768px) {
+      /* Hide desktop nav links, show hamburger button */
+      .nav-links {
+        display: none;
+      }
+
+      .hamburger {
+        display: block;
+      }
+
+      /* When the menu is "open", show the links stacked */
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;       /* stack vertically */
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        background-color: #f0f4ff;
+        padding: 24px;
+        gap: 16px;
+        border-bottom: 2px solid #dde3f5;
+        z-index: 98;
+      }
+
+      body.dark .nav-links.open {
+        background-color: #12121f;
+        border-bottom-color: #2a2a40;
+      }
+
+      /* Switch from 3 columns to 1 column on mobile */
+      .cards-grid {
+        grid-template-columns: 1fr; /* single column */
+      }
+
+      /* Stack footer items vertically on mobile */
+      .footer-inner {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============================================
+       NAVBAR
+       Logo on the left, links on the right.
+       The dark toggle button switches themes.
+  ============================================ -->
+  <nav class="navbar">
+    <a href="#" class="logo">Prodesk<span>IT</span></a>
+
+    <!-- Desktop navigation links -->
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#contact" class="btn-nav">Get Started</a></li>
+    </ul>
+
+    <!-- Right-side controls -->
+    <div style="display:flex; gap:10px; align-items:center;">
+      <!-- Dark/Light mode toggle -->
+      <button class="dark-toggle" id="darkToggle" title="Toggle dark mode">🌙</button>
+      <!-- Hamburger menu (shows on mobile) -->
+      <button class="hamburger" id="hamburgerBtn">☰</button>
+    </div>
+  </nav>
+
+
+  <!-- ============================================
+       HERO SECTION
+       The first big section visitors see.
+  ============================================ -->
+  <section class="hero" id="home">
+    <!-- Small label badge -->
+    <div class="badge">✨ Digital Marketing Wing</div>
+
+    <!-- Main headline -->
+    <h1>
+      We Build <span class="highlight">Digital Experiences</span><br/>
+      That Actually Work
+    </h1>
+
+    <!-- Short description -->
+    <p>
+      Prodesk IT helps businesses grow online — through smart SEO,
+      clean web development, and marketing campaigns that bring real results.
+    </p>
+
+    <!-- Two buttons side by side -->
+    <div class="btn-row">
+      <a href="#contact" class="btn-primary">🚀 Get Started</a>
+      <a href="#services" class="btn-outline">See Our Services</a>
+    </div>
+  </section>
+
+
+  <!-- ============================================
+       SERVICES SECTION
+       3 cards in a CSS Grid row.
+  ============================================ -->
+  <section class="services" id="services">
+    <div class="container">
+      <!-- Section heading -->
+      <div class="section-header">
+        <h2>What We Do</h2>
+        <p>We offer three core services to help your business grow online — simple, effective, and affordable.</p>
+      </div>
+
+      <!-- CSS Grid with 3 cards -->
+      <div class="cards-grid">
+
+        <!-- Card 1: SEO -->
+        <div class="card">
+          <div class="card-icon">🔍</div>
+          <h3>Search Engine Optimisation (SEO)</h3>
+          <p>
+            We help your website show up on Google when people search for
+            your services. More visibility = more customers.
+          </p>
+        </div>
+
+        <!-- Card 2: Web Dev -->
+        <div class="card">
+          <div class="card-icon">💻</div>
+          <h3>Web Development</h3>
+          <p>
+            We build fast, modern, mobile-friendly websites using HTML,
+            CSS, and JavaScript — no bloat, just clean code.
+          </p>
+        </div>
+
+        <!-- Card 3: Marketing -->
+        <div class="card">
+          <div class="card-icon">📣</div>
+          <h3>Digital Marketing</h3>
+          <p>
+            From social media to paid ads, we create campaigns that
+            reach the right people at the right time.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================
+       STATS SECTION
+       3 big numbers in a flex row.
+  ============================================ -->
+  <section class="stats" id="about">
+    <div class="container">
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="num">150+</div>
+          <div class="label">Projects Completed</div>
+        </div>
+        <div class="stat-box">
+          <div class="num">98%</div>
+          <div class="label">Happy Clients</div>
+        </div>
+        <div class="stat-box">
+          <div class="num">5 yrs</div>
+          <div class="label">Industry Experience</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================
+       CONTACT / CTA SECTION
+       A simple call-to-action block.
+  ============================================ -->
+  <section style="padding: 80px 24px; text-align: center;" id="contact">
+    <h2 style="font-family:'Poppins',sans-serif; font-size: clamp(1.5rem,3vw,2rem); font-weight:700; margin-bottom:14px;">
+      Ready to grow your business? 🌱
+    </h2>
+    <p style="color:#888; margin-bottom:32px; max-width:420px; margin-left:auto; margin-right:auto; line-height:1.7;">
+      Get a free consultation with our team. No pressure, just honest advice.
+    </p>
+    <a href="mailto:hello@prodeskitmarketing.com" class="btn-primary">
+      📬 Book a Free Call
+    </a>
+  </section>
+
+
+  <!-- ============================================
+       FOOTER
+       Copyright on the left, social icons on right.
+  ============================================ -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+
+        <!-- Left: Logo + copyright -->
+        <div>
+          <a href="#" class="logo">Prodesk<span>IT</span></a>
+          <p class="footer-copy">© 2026 Prodesk IT. All rights reserved.</p>
+        </div>
+
+        <!-- Right: Social media icon links -->
+        <div class="social-links">
+          <a href="#" title="Twitter">🐦</a>
+          <a href="#" title="LinkedIn">💼</a>
+          <a href="#" title="Instagram">📸</a>
+          <a href="#" title="GitHub">🐙</a>
+        </div>
+
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ============================================
+       JAVASCRIPT
+       Just two simple features:
+       1. Hamburger menu toggle (mobile)
+       2. Dark / Light mode toggle
+  ============================================ -->
+  <script>
+    // ── 1. Hamburger Menu ────────────────────────
+    // When you click the ☰ button, add/remove the
+    // "open" class from the nav links list.
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const navLinks     = document.getElementById('navLinks');
+
+    hamburgerBtn.addEventListener('click', function() {
+      navLinks.classList.toggle('open'); // toggle adds if missing, removes if present
+    });
+
+    // ── 2. Dark / Light Mode ─────────────────────
+    // When you click the moon/sun button, add/remove
+    // the "dark" class from the <body> element.
+    const darkToggle = document.getElementById('darkToggle');
+
+    darkToggle.addEventListener('click', function() {
+      document.body.classList.toggle('dark');
+
+      // Change the button emoji based on current mode
+      if (document.body.classList.contains('dark')) {
+        darkToggle.textContent = '☀️'; // show sun in dark mode
+      } else {
+        darkToggle.textContent = '🌙'; // show moon in light mode
+      }
+    });
+  </script>
+
+</body>
+</html>
